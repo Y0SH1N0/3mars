@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Le Labyrinthe de l'Enfer</title>
+    <style>
+        body {
+            background-color: #fdf0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        h2 { color: #ff4d6d; margin-bottom: 5px; font-size: 1.5rem; }
+        p.instructions { color: #888; margin-bottom: 15px; font-style: italic; text-align: center; font-size: 0.9rem; }
+
+        #maze {
+            display: grid;
+            grid-template-columns: repeat(23, 20px);
+            grid-template-rows: repeat(24, 20px);
+            gap: 1px;
+        }
+
+        .cell {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            border-radius: 2px;
+        }
+
+        .wall { background-color: #ffb3c1; box-shadow: inset 0 0 4px rgba(255, 120, 150, 0.4); }
+        .path { background-color: white; }
+        .void { background-color: transparent; }
+
+        .player::after { content: '🍊'; animation: bounce 0.4s ease infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0px); } to { transform: translateY(-2px); } }
+
+        .goal {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            font-size: 7px;
+            font-weight: bold;
+            color: #888;
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .goal::after { content: 'Non'; }
+
+        .heart-rain {
+    /* On utilise plusieurs nuances de rose pastel */
+    color: #ffcad4; 
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+}
+
+.hearts-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px; /* Partent du bas de l'écran */
+    color: #ff4d6d;
+    user-select: none;
+    animation: float linear forwards; /* 'forwards' pour qu'ils ne disparaissent pas brutalement */
+}
+
+/* --- La Pluie (Fond) --- */
+.heart-rain {
+    position: fixed;
+    bottom: -50px;
+    color: rgba(255, 77, 109, 0.4);
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); }
+}
+
+.heart-particle {
+    position: fixed;
+    color: #ff4d6d;
+    font-size: 20px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: explode 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes explode {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    100% { 
+        transform: translate(calc(-50% + var(--move-x)), calc(-50% + var(--move-y))) scale(1.5); 
+        opacity: 0; 
+    }
+}
+
+#main-btn:hover {
+    background: #d8445f;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 179, 193, 0.6);
+}
+
+#main-btn {
+    background: #ffc2d1; /* Rose guimauve */
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px; /* Forme pilule */
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 20px rgba(255, 194, 209, 0.4);
+}
+</style>
+</head>
+<body>
+
+    <h2>Le labyrinthe de la dernière chance 🍊</h2>
+    <p class="instructions">Atteins le bouton pour continuer...</p>
+
+    <div id="modal-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;">
+        <div id="quiz-container" style="background: white; padding: 30px; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); max-width: 400px; width: 90%;">
+            <p id="question" style="font-size: 20px; color: #333; margin-bottom: 20px; font-weight: bold;"></p>
+            <button id="main-btn"></button>
+        </div>
+    </div>
+    
+    <div id="maze"></div>
+    <div class="hearts-container" id="hearts-box"></div>
+
+    <script type="module"src="labyrinthe.js"></script>
+    <script type="module" src="coeur.js"></script>
+</body>
+</html>

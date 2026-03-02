@@ -1,0 +1,150 @@
+/* --- Style de base --- */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+    background-color: #f0f0f0;
+}
+
+/* --- La Carte (Effet Verre Dépoli actif par défaut) --- */
+.narrative-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+    padding: 50px 40px;
+    border-radius: 40px;
+    border: 2px solid #ff4d6d;
+    box-shadow: 0 15px 35px rgba(255, 179, 193, 0.2);
+    text-align: center;
+    max-width: 550px; /* Un peu élargi pour faire de la place aux 5 boutons */
+    width: 85%;
+    z-index: 10;
+}
+
+/* --- Le Texte Doux --- */
+#question {
+    font-size: 1.4rem;
+    color: #7d5a5a;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+}
+
+/* --- Les 5 boutons de réponses --- */
+#answers {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; /* Permet de passer à la ligne si l'écran est trop petit */
+    gap: 15px;
+}
+
+#answers button {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#answers button:hover {
+    background-color: #d8445f;
+    transform: scale(1.05);
+}
+
+/* --- Le Bouton Continuer (Identique au main-btn du menu) --- */
+#next-btn {
+    background: #d8445f;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px; /* Forme pilule */
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 20px rgba(255, 194, 209, 0.4);
+    display: block;
+}
+
+#next-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 179, 193, 0.6);
+}
+
+/* --- L'Overlay de fond --- */
+.background-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('ton-image.jpg'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    z-index: -1;
+    opacity: 1; /* Visible par défaut sur le quiz */
+}
+
+/* --- Conteneur des Cœurs --- */
+.hearts-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- Animations Cœurs & Pluie --- */
+.heart {
+    position: absolute;
+    bottom: -50px;
+    color: #ff4d6d;
+    user-select: none;
+    animation: float linear forwards;
+}
+
+.heart-rain {
+    position: fixed;
+    bottom: -50px;
+    color: rgba(255, 77, 109, 0.4);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); }
+}
+
+/* --- Animations Explosions (Clic) --- */
+.heart-particle {
+    position: fixed;
+    color: #ff4d6d;
+    font-size: 20px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: explode 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes explode {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    100% { 
+        transform: translate(calc(-50% + var(--move-x)), calc(-50% + var(--move-y))) scale(1.5); 
+        opacity: 0; 
+    }
+}
+
+/* --- Le Curseur Clémentine --- */
+.cursor-clementine,
+.cursor-clementine button,
+.cursor-clementine #next-btn {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='24' font-size='24'>🍊</text></svg>"), auto !important;
+}

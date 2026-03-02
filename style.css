@@ -1,0 +1,183 @@
+/* --- Style de base (Neutre) --- */
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: sans-serif;
+    transition: background 0.5s ease; /* Transition douce */
+    background-color: #f0f0f0;
+}
+
+#answers {
+    display: flex;
+    justify-content: center;
+    gap: 50px; /* Augmente ce chiffre si tu veux encore plus d'espace ! */
+    margin-top: 20px; /* Optionnel : un peu d'espace avec le texte au-dessus */
+}
+
+/* L'overlay est invisible par défaut */
+.background-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('ton-image.jpg'); 
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    z-index: -1;
+    opacity: 0; /* CACHÉ au début */
+    transition: opacity 1s ease; /* Apparition progressive */
+}
+
+/* --- La Carte (Effet Verre Dépoli) --- */
+
+body.love-mode .narrative-container {
+    background: rgba(255, 255, 255, 0.7); /* Translucide */
+    backdrop-filter: blur(15px); /* Flou derrière la carte */
+    padding: 50px 40px;
+    border-radius: 40px; /* Bords très arrondis pour plus de douceur */
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 15px 35px rgba(255, 179, 193, 0.2);
+    text-align: center;
+    max-width: 450px;
+    width: 85%;
+    z-index: 10;
+    transition: all 0.5s ease;
+}
+
+/* --- Le Texte Doux --- */
+
+body.love-mode #question {
+    font-size: 1.4rem;
+    color: #7d5a5a; /* Un marron-rosé doux */
+    line-height: 1.6;
+    margin-bottom: 35px;
+    font-family: 'Georgia', serif; /* Une police avec empattement fait plus "lettre d'amour" */
+    font-style: italic;
+}
+
+/* --- Le Bouton Pilule --- */
+
+body.love-mode #no-btn, body.love-mode #main-btn {
+    background: #d8445f; /* Rose guimauve */
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border-radius: 50px; /* Forme pilule */
+    cursor: pointer;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 20px rgba(255, 194, 209, 0.4);
+}
+
+#no-btn {
+    /* La transition se fait uniquement sur le mouvement (transform) */
+    transition: transform 0.2s ease;
+    z-index: 1000;
+}
+
+#main-btn:hover {
+    background: #d8445f;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 179, 193, 0.6);
+}
+
+/* --- Les Cœurs de Pluie (Couleurs variées) --- */
+.heart-rain {
+    /* On utilise plusieurs nuances de rose pastel */
+    color: #ffcad4; 
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+}
+
+/* --- LE STYLE QUI S'ACTIVE AU CLIC --- */
+/* Quand le body possède la classe .love-mode */
+
+body.love-mode .background-overlay {
+    opacity: 1; /* L'image apparaît */
+}
+
+body.love-mode .narrative-container {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 2px solid #ff4d6d;
+}
+
+body.love-mode #answers button {
+    background-color: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.hearts-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px; /* Partent du bas de l'écran */
+    color: #ff4d6d;
+    user-select: none;
+    animation: float linear forwards; /* 'forwards' pour qu'ils ne disparaissent pas brutalement */
+}
+
+/* --- La Pluie (Fond) --- */
+.heart-rain {
+    position: fixed;
+    bottom: -50px;
+    color: rgba(255, 77, 109, 0.4);
+    z-index: 1;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-110vh) rotate(360deg); }
+}
+
+/* --- L'Explosion (Clic) --- */
+.heart-particle {
+    position: fixed;
+    color: #ff4d6d;
+    font-size: 20px;
+    z-index: 9999;
+    pointer-events: none;
+    animation: explode 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes explode {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    100% { 
+        transform: translate(calc(-50% + var(--move-x)), calc(-50% + var(--move-y))) scale(1.5); 
+        opacity: 0; 
+    }
+}
+
+/* --- Le Reste --- */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    opacity: 0;
+    transition: background-image 0.5s ease, opacity 1s ease;
+}
+
+.cursor-clementine,
+.cursor-clementine button,
+.cursor-clementine #main-btn {
+    /* On génère une image SVG directement dans le CSS */
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><text y='24' font-size='24'>🍊</text></svg>"), auto !important;
+}
+
